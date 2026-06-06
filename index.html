@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matt &amp; Tracy do San Diego · June 16–20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FBF6EA; --sand-2:#F4EAD6; --ink:#143742; --ink-soft:#2C5562;
+    --teal:#1C5C6B; --coral:#E2703A; --coral-deep:#C9542A; --amber:#F0A93B;
+    --sky:#CFE2E2; --card:#FFFDF6; --line:rgba(20,55,66,.12);
+    --shadow:0 1px 2px rgba(20,55,66,.05), 0 18px 40px -22px rgba(20,55,66,.35);
+    --serif:'Fraunces', Georgia, serif; --sans:'Hanken Grotesk', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--sand);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* ============ HERO ============ */
+  header.hero{position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#1E3D49 0%, #35636E 38%, #9E6753 74%, #E0834A 100%);
+    color:#FBF6EA;padding:74px 0 0;isolation:isolate}
+  .hero-inner{position:relative;z-index:2;text-align:center;padding-bottom:14px}
+  .eyebrow{font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:12px;opacity:.85;margin-bottom:16px}
+  h1.title{font-family:var(--serif);font-weight:600;font-size:clamp(42px,9vw,96px);line-height:.95;letter-spacing:-.02em;
+    font-optical-sizing:auto;text-shadow:0 2px 24px rgba(20,40,50,.35)}
+  h1.title em{font-style:italic;font-weight:500;color:#FCE39B}
+  .subtitle{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,22px);margin-top:16px;opacity:.94;font-weight:400;max-width:620px;margin-left:auto;margin-right:auto}
+  .hero-meta{display:flex;justify-content:center;flex-wrap:wrap;margin:30px auto 0;
+    background:rgba(251,246,234,.13);backdrop-filter:blur(6px);border:1px solid rgba(251,246,234,.24);
+    border-radius:16px;max-width:640px;overflow:hidden}
+  .hero-meta div{flex:1;min-width:150px;padding:15px 20px;text-align:center}
+  .hero-meta div + div{border-left:1px solid rgba(251,246,234,.2)}
+  .hero-meta .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.78}
+  .hero-meta .v{font-family:var(--serif);font-size:20px;font-weight:600;margin-top:3px}
+  .hero-meta .v small{font-size:13px;opacity:.85;font-family:var(--sans);font-weight:500}
+  .hero-scene{display:block;width:100%;height:auto;margin-top:22px}
+
+  /* fade-up */
+  .fu{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  .fu.in{opacity:1;transform:none}
+
+  /* ============ STICKY NAV ============ */
+  nav.days{position:sticky;top:0;z-index:50;background:rgba(251,246,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.days ul{display:flex;gap:4px;list-style:none;max-width:1040px;margin:0 auto;padding:9px 14px;overflow-x:auto;scrollbar-width:none}
+  nav.days ul::-webkit-scrollbar{display:none}
+  nav.days a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:13px;padding:8px 13px;border-radius:99px;transition:.25s}
+  nav.days a .dow{opacity:.55;font-weight:500}
+  nav.days a:hover{background:var(--sand-2);color:var(--ink)}
+  nav.days a.active{background:var(--ink);color:var(--sand)}
+
+  /* ============ INTRO ============ */
+  .intro{padding:56px 0 4px;text-align:center;max-width:720px;margin:0 auto}
+  .intro p{font-size:18px;color:var(--ink-soft)}
+  .lucy{display:inline-block;background:var(--sand-2);border:1px dashed var(--coral);color:var(--coral-deep);font-weight:600;border-radius:99px;padding:2px 11px;font-size:.92em}
+
+  /* ============ DAY ============ */
+  section.day{padding:50px 0 10px}
+  .day-banner{width:100%;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);line-height:0;margin-bottom:18px}
+  .day-banner svg{width:100%;height:auto;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .day-banner:hover svg{transform:scale(1.035)}
+  .day-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .day-num{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.04em;background:var(--ink);color:var(--sand);border-radius:12px;padding:8px 14px;line-height:1}
+  .day-title{font-family:var(--serif);font-weight:600;font-size:clamp(27px,4.6vw,40px);letter-spacing:-.02em;line-height:1.05;flex:1 1 240px}
+  .day-date{font-weight:600;color:var(--coral-deep);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .day-tag{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:17px;margin-top:3px;font-weight:400}
+
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:14px;width:2px;background:linear-gradient(var(--coral),var(--amber),var(--teal))}
+  .stop{position:relative;margin-bottom:24px}
+  .stop::before{content:"";position:absolute;left:-30px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--coral);box-shadow:0 0 0 4px var(--sand)}
+  .stop.eve::before{border-color:var(--teal)}
+  .stop.move::before{border-color:var(--amber)}
+  .stop .when{font-weight:700;font-size:13px;letter-spacing:.05em;color:var(--coral-deep);text-transform:uppercase}
+  .stop.eve .when{color:var(--teal)}
+  .stop.move .when{color:#B8801F}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 20px;margin-top:8px;box-shadow:var(--shadow);transition:transform .35s ease,box-shadow .35s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(20,55,66,.05),0 26px 48px -24px rgba(20,55,66,.45)}
+  .card h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{font-family:var(--sans);font-size:12px;font-weight:600;background:var(--sand-2);color:var(--ink-soft);border-radius:99px;padding:3px 10px}
+  .stars{font-size:13px;font-weight:600;color:#B8801F}
+  .card p{margin-top:7px;color:var(--ink-soft);font-size:15.5px}
+  .card .addr{margin-top:8px;font-size:13px;color:var(--ink-soft);opacity:.85}
+  .card .addr a{color:var(--coral-deep);text-decoration:none;font-weight:600}
+  .card .addr a:hover{text-decoration:underline}
+  .alt{font-size:14px;color:var(--ink-soft);margin-top:6px}
+  .alt b{color:var(--ink)}
+
+  .feature{background:linear-gradient(180deg,#FFF7E9,#FBEFD8);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:18px;font-size:15px;color:var(--ink-soft)}
+  .feature b{color:var(--coral-deep)}
+
+  /* ============ KNOW ============ */
+  .know{background:var(--ink);color:var(--sand);margin-top:58px;padding:58px 0}
+  .know h2{font-family:var(--serif);font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.02em;text-align:center}
+  .know .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
+  .know .item{background:rgba(251,246,234,.07);border:1px solid rgba(251,246,234,.14);border-radius:14px;padding:20px}
+  .know .item h4{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:6px;color:#FCE39B}
+  .know .item p{font-size:14.5px;opacity:.86}
+
+  footer{text-align:center;padding:52px 0 68px;background:var(--sand)}
+  footer .sig{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink)}
+  footer .small{font-size:13px;color:var(--ink-soft);opacity:.7;margin-top:10px;letter-spacing:.04em}
+
+  /* ============ MOBILE ============ */
+  @media(max-width:680px){
+    .wrap{padding:0 18px}
+    header.hero{padding-top:50px}
+    .hero-meta{flex-direction:column;max-width:320px}
+    .hero-meta div{min-width:0}
+    .hero-meta div + div{border-left:none;border-top:1px solid rgba(251,246,234,.2)}
+    .intro{padding:42px 0 0}
+    .intro p{font-size:16.5px}
+    section.day{padding:38px 0 8px}
+    .day-banner{border-radius:16px;margin-bottom:14px}
+    .day-head{gap:10px;margin-bottom:22px}
+    .timeline{padding-left:24px}
+    .stop::before{left:-24px;width:14px;height:14px}
+    .card{padding:15px 16px}
+    .card h3{font-size:19px}
+    .know{padding:44px 0;margin-top:46px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow fu">A Few Perfect Days · Est. June 2026</div>
+    <h1 class="title fu">Matt &amp; Tracy<br>do <em>San Diego</em></h1>
+    <p class="subtitle fu">Poolside mimosas, sea lions, a day on the water, and a sunset taco skyline to send you off.</p>
+    <div class="hero-meta fu">
+      <div><div class="k">Touchdown</div><div class="v">Tue Jun 16 <small>· 10:09a</small></div></div>
+      <div><div class="k">Wheels Up</div><div class="v">Sat Jun 20 <small>· 1:55p</small></div></div>
+      <div><div class="k">Home Base</div><div class="v">La Jolla</div></div>
+    </div>
+  </div>
+
+  <svg class="hero-scene fu" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0834A"/><stop offset="0.55" stop-color="#F0AB63"/><stop offset="1" stop-color="#F7D58C"/></linearGradient>
+      <linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B873"/><stop offset="0.18" stop-color="#7FA9A6"/><stop offset="0.6" stop-color="#3F7A84"/><stop offset="1" stop-color="#27596A"/></linearGradient>
+      <radialGradient id="hsun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF1C2"/><stop offset="0.55" stop-color="#FCE08A"/><stop offset="1" stop-color="#F7D58C" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1440" height="180" fill="url(#hsky)"/>
+    <circle cx="760" cy="175" r="150" fill="url(#hsun)"/>
+    <circle cx="760" cy="172" r="62" fill="#FFF3CC"/>
+    <rect y="172" width="1440" height="248" fill="url(#hsea)"/>
+    <g fill="#FCE9AE" opacity="0.55"><rect x="742" y="178" width="36" height="6" rx="3"/><rect x="734" y="192" width="52" height="6" rx="3"/><rect x="744" y="208" width="32" height="6" rx="3"/><rect x="738" y="224" width="44" height="6" rx="3"/></g>
+    <path d="M1180,172 C1250,150 1320,156 1440,140 L1440,172 Z" fill="#356069" opacity="0.85"/>
+    <path d="M1060,172 C1180,158 1300,160 1440,166 L1440,172 Z" fill="#2C535E"/>
+    <g fill="#23454E"><path d="M1300,150 l9,-22 l9,22 z"/><rect x="1306" y="148" width="6" height="9"/><path d="M1336,156 l7,-18 l7,18 z"/><rect x="1341" y="154" width="4" height="7"/></g>
+    <g stroke="#CFE6E0" stroke-width="3" stroke-linecap="round" opacity="0.45" fill="none"><path d="M120,300 q26,-9 52,0 t52,0"/><path d="M460,330 q26,-9 52,0 t52,0"/><path d="M1000,316 q26,-9 52,0 t52,0"/><path d="M1180,360 q26,-9 52,0 t52,0"/></g>
+    <g transform="translate(520,150)"><path d="M2,86 L66,86 L56,104 L12,104 Z" fill="#F3ECDD"/><path d="M34,86 L34,12 L70,78 Z" fill="#FBF4E6"/><path d="M31,86 L31,24 L6,78 Z" fill="#E7DBC2"/><rect x="32" y="10" width="3" height="78" fill="#7A6A4F"/></g>
+    <path d="M0,420 L0,300 C90,272 230,280 340,320 C392,338 440,378 470,420 Z" fill="#284E58"/>
+    <ellipse cx="150" cy="300" rx="120" ry="30" fill="#2F5963"/>
+    <g fill="#6E4A35"><path d="M70,296 q34,-30 78,-6 q-8,14 -34,14 q-32,2 -44,-8 z"/><circle cx="150" cy="282" r="10"/><path d="M170,306 q28,-22 62,-4 q-8,12 -30,12 q-26,2 -32,-8 z"/><circle cx="234" cy="295" r="8"/></g>
+  </svg>
+</header>
+
+<nav class="days">
+  <ul>
+    <li><a href="#d1" class="nav-link"><span class="dow">Tue</span> Unwind</a></li>
+    <li><a href="#d2" class="nav-link"><span class="dow">Wed</span> Trails &amp; Wine</a></li>
+    <li><a href="#d3" class="nav-link"><span class="dow">Thu</span> Boat Day</a></li>
+    <li><a href="#d4" class="nav-link"><span class="dow">Fri</span> Coronado</a></li>
+    <li><a href="#d5" class="nav-link"><span class="dow">Sat</span> Last Light</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <div class="intro">
+    <p class="fu">Here's the run of show for your San Diego stay. I'll grab you from the airport in <span class="lucy">🚗 the Lucy</span> and we'll post up at the La Jolla house. Beach mornings, a hike, a winery, a full day out on the water, and a Coronado finale with your friend in town. Everything below is a strong suggestion — we flex with the weather and the vibe.</p>
+  </div>
+</div>
+
+<!-- ================= DAY 1 ================= -->
+<section class="day" id="d1">
+  <div class="wrap">
+    <div class="day-banner fu">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="b1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8E6"/><stop offset="1" stop-color="#F3ECDC"/></linearGradient><linearGradient id="b1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9A9C"/><stop offset="1" stop-color="#2F6470"/></linearGradient></defs>
+        <rect width="800" height="200" fill="url(#b1s)"/>
+        <circle cx="640" cy="62" r="38" fill="#F8E6AC" opacity="0.85"/>
+        <path d="M520,128 C600,104 700,110 800,96 L800,128 Z" fill="#356069" opacity="0.8"/>
+        <rect y="124" width="800" height="76" fill="url(#b1w)"/>
+        <g stroke="#CFE6E0" stroke-width="2.5" stroke-linecap="round" opacity="0.5" fill="none"><path d="M120,150 q18,-7 36,0 t36,0"/><path d="M540,168 q18,-7 36,0 t36,0"/></g>
+        <path d="M0,200 L0,140 C70,118 180,124 250,150 C290,164 320,184 340,200 Z" fill="#2C535E"/>
+        <ellipse cx="120" cy="140" rx="92" ry="22" fill="#33606A"/>
+        <g fill="#6E4A35"><path d="M55,137 q28,-24 64,-5 q-7,11 -28,11 q-26,2 -36,-6 z"/><circle cx="121" cy="125" r="8"/><path d="M138,145 q22,-18 50,-3 q-6,9 -24,9 q-21,2 -26,-6 z"/><circle cx="190" cy="136" r="6.5"/></g>
+      </svg>
+    </div>
+    <div class="day-head fu">
+      <span class="day-num">Day 01</span>
+      <div class="day-title">Touchdown &amp; Unwind
+        <div class="day-tag">Cross-country flight behind you — pool, sand, sea lions.</div>
+      </div>
+      <div class="day-date">Tuesday · June 16</div>
+    </div>
+
+    <div class="timeline">
+      <div class="stop move fu"><div class="when">10:09 AM · Arrival</div>
+        <div class="card"><h3>SAN → the La Jolla house in the Lucy <span class="pill">I've got you</span></h3>
+          <p>Long haul from Atlanta with three hours of time change on top. I'll be curbside and we head straight to home base so you can land, literally and figuratively.</p></div></div>
+
+      <div class="stop fu"><div class="when">11:30 AM · Settle In</div>
+        <div class="card"><h3>Unpack &amp; mimosas by the pool 🥂</h3>
+          <p>Drop the bags, kick off the shoes, pop the bubbles poolside. No agenda — just decompress and let the trip officially begin at your own pace.</p></div></div>
+
+      <div class="stop fu"><div class="when">1:00 PM · Lunch</div>
+        <div class="card"><h3>The Shores Restaurant</h3>
+          <p>Beachfront lunch right on La Jolla Shores — toes-in-the-sand views and easy coastal plates. The perfect gentle reentry into vacation mode.</p>
+          <div class="addr">📍 La Jolla Shores · <a href="https://maps.google.com/?q=The+Shores+Restaurant+La+Jolla" target="_blank">Map</a></div></div></div>
+
+      <div class="stop fu"><div class="when">2:30 PM · Explore</div>
+        <div class="card"><h3>La Jolla Cove &amp; the village <span class="stars">★ 4.8</span></h3>
+          <p>Drive over and wander downtown La Jolla, then walk Coast Blvd to see the sea lions, seals, and sea caves up close. Turquoise water, sandstone cliffs — it's a stunner (and yes, a little fragrant).</p>
+          <div class="addr">📍 1100 Coast Blvd, La Jolla · <a href="https://maps.google.com/?q=La+Jolla+Cove" target="_blank">Map</a></div></div></div>
+
+      <div class="stop fu"><div class="when">4:30 PM · Beach Time</div>
+        <div class="card"><h3>Windansea Beach &amp; Marine Street</h3>
+          <p>Grab ice cream and post up on the sand if the weather's playing nice. Windansea is the classic SoCal surf beach — iconic shack, great rocks, perfect golden-hour lounging.</p>
+          <div class="addr">📍 Windansea Beach, La Jolla · <a href="https://maps.google.com/?q=Windansea+Beach" target="_blank">Map</a></div></div></div>
+
+      <div class="stop fu"><div class="when">6:00 PM · Reset</div>
+        <div class="card"><h3>Back to the house to freshen up</h3>
+          <p>Rinse off the salt, change for dinner, regroup.</p></div></div>
+
+      <div class="stop eve fu"><div class="when">7:30 PM · Dinner</div>
+        <div class="card"><h3>Little Italy + an evening stroll</h3>
+          <p>Dinner in San Diego's buzziest neighborhood, then a walk through the lit-up streets and piazzas afterward. Great way to cap the first night without overdoing it.</p>
+          <div class="addr">📍 Little Italy, Downtown · <a href="https://maps.google.com/?q=Little+Italy+San+Diego" target="_blank">Map</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY 2 ================= -->
+<section class="day" id="d2">
+  <div class="wrap">
+    <div class="day-banner fu">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="b2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0DC"/><stop offset="1" stop-color="#F1E7D2"/></linearGradient><linearGradient id="b2c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CE935F"/><stop offset="1" stop-color="#A96E40"/></linearGradient></defs>
+        <rect width="800" height="200" fill="url(#b2s)"/>
+        <circle cx="150" cy="56" r="34" fill="#F8E6AC" opacity="0.8"/>
+        <rect y="150" width="800" height="50" fill="#3F7C84"/>
+        <path d="M360,150 C420,150 470,120 560,108 C640,98 720,120 800,108 L800,150 Z" fill="url(#b2c)"/>
+        <path d="M360,150 C420,150 470,120 560,108 C640,98 720,120 800,108" fill="none" stroke="#E8C79A" stroke-width="3" opacity="0.7"/>
+        <g fill="#2E5A46"><path d="M600,112 l14,-34 l14,34 z"/><path d="M604,100 l10,-22 l10,22 z" transform="translate(40,6)"/><rect x="612" y="108" width="5" height="14"/><rect x="650" y="116" width="4" height="12"/></g>
+        <path d="M0,200 L0,150 C90,150 150,128 240,128 C300,128 330,150 360,150 L360,200 Z" fill="url(#b2c)"/>
+        <path d="M40,150 q40,-22 90,-20 q40,2 70,16" fill="none" stroke="#7C5635" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="day-head fu">
+      <span class="day-num">Day 02</span>
+      <div class="day-title">Trails, Pines &amp; Wine
+        <div class="day-tag">Clifftop hike, a tasting, then a French night out.</div>
+      </div>
+      <div class="day-date">Wednesday · June 17</div>
+    </div>
+
+    <div class="timeline">
+      <div class="stop fu"><div class="when">8:30 AM · Breakfast</div>
+        <div class="card"><h3>Caroline's Cafe</h3>
+          <p>Tucked above the water near Black's Beach — bright, low-key, and a local favorite for a proper ocean-view morning. Fuel up before the hike.</p>
+          <div class="addr">📍 Caroline's Seaside Cafe · <a href="https://maps.google.com/?q=Caroline's+Seaside+Cafe+San+Diego" target="_blank">Map</a></div></div></div>
+
+      <div class="stop move fu"><div class="when">10:00 AM · Morning</div>
+        <div class="card"><h3>Torrey Pines State Reserve</h3>
+          <p>A short, scenic hike along the bluffs — rare Torrey pines, sandstone canyons, and some of the best clifftop ocean views in the county. Easy enough to enjoy, dramatic enough to remember.</p>
+          <div class="addr">📍 Torrey Pines State Natural Reserve · <a href="https://maps.google.com/?q=Torrey+Pines+State+Natural+Reserve" target="_blank">Map</a></div></div></div>
+
+      <div class="stop fu"><div class="when">12:30 PM · Midday</div>
+        <div class="card"><h3>Orfila Vineyards &amp; Winery</h3>
+          <p>Head inland to the San Pasqual Valley for a relaxed tasting at Orfila — rolling vineyard views and a sunny patio. A nice change of pace to sit, sip, and let the morning sink in.</p>
+          <div class="addr">📍 San Pasqual Valley, Escondido · <a href="https://maps.google.com/?q=Orfila+Vineyards+and+Winery+Escondido" target="_blank">Map</a></div></div></div>
+
+      <div class="stop fu"><div class="when">3:00 PM · Recharge</div>
+        <div class="card"><h3>Back home to rest up</h3>
+          <p>Pool, nap, or just lounge — a little downtime before the evening.</p></div></div>
+
+      <div class="stop eve fu"><div class="when">5:30 PM · Happy Hour</div>
+        <div class="card"><h3>The Lafayette Hotel</h3>
+          <p>Cocktails at the gorgeously restored historic Lafayette in North Park — retro-glam bar, dreamy pool courtyard. One of the best-looking happy hours in the city.</p>
+          <div class="addr">📍 2223 El Cajon Blvd · <a href="https://maps.google.com/?q=The+Lafayette+Hotel+San+Diego" target="_blank">Map</a></div></div></div>
+
+      <div class="stop eve fu"><div class="when">7:30 PM · Dinner</div>
+        <div class="card"><h3>Wormwood</h3>
+          <p>Moody, beautiful French restaurant in North Park — a proper grown-up dinner to round out the day. Just a short walk from the Lafayette.</p>
+          <div class="addr">📍 North Park · <a href="https://maps.google.com/?q=Wormwood+North+Park+San+Diego" target="_blank">Map</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY 3 ================= -->
+<section class="day" id="d3">
+  <div class="wrap">
+    <div class="day-banner fu">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="b3s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDCE0"/><stop offset="1" stop-color="#EEEAD8"/></linearGradient><linearGradient id="b3w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E8FA0"/><stop offset="1" stop-color="#27607A"/></linearGradient></defs>
+        <rect width="800" height="200" fill="url(#b3s)"/>
+        <circle cx="660" cy="54" r="30" fill="#F8E6AC" opacity="0.8"/>
+        <g fill="#FBF3DE" opacity="0.5"><ellipse cx="180" cy="44" rx="70" ry="12"/><ellipse cx="540" cy="32" rx="56" ry="9"/></g>
+        <rect y="118" width="800" height="82" fill="url(#b3w)"/>
+        <g stroke="#D6EAE6" stroke-width="2.5" stroke-linecap="round" opacity="0.45" fill="none"><path d="M90,150 q18,-7 36,0 t36,0"/><path d="M560,168 q18,-7 36,0 t36,0"/><path d="M300,176 q18,-7 36,0 t36,0"/></g>
+        <g transform="translate(330,58)">
+          <path d="M0,62 L150,62 L128,92 L24,92 Z" fill="#F4EEDF"/>
+          <path d="M0,62 L150,62 L142,72 L8,72 Z" fill="#D9CFB6"/>
+          <rect x="70" y="-4" width="5" height="66" fill="#7A6A4F"/>
+          <path d="M75,2 L75,60 L132,54 Z" fill="#FBF5E7"/>
+          <path d="M70,8 L70,58 L24,54 Z" fill="#E7DBC2"/>
+          <path d="M40,40 L106,40 L100,52 L46,52 Z" fill="#C98A5E"/>
+        </g>
+      </svg>
+    </div>
+    <div class="day-head fu">
+      <span class="day-num">Day 03</span>
+      <div class="day-title">Boat Day
+        <div class="day-tag">Out on the bay all afternoon, games all night.</div>
+      </div>
+      <div class="day-date">Thursday · June 18</div>
+    </div>
+
+    <div class="timeline">
+      <div class="stop fu"><div class="when">9:00 AM · Slow Morning</div>
+        <div class="card"><h3>Breakfast at the house</h3>
+          <p>Easy morning at home base — coffee on the patio, and you two can wander the neighborhood and explore while I get everything prepped for the water.</p></div></div>
+
+      <div class="stop move fu"><div class="when">2:00–8:00 PM · On the Water</div>
+        <div class="card"><h3>Out on the boat 🛥️ <span class="pill">six hours on the bay</span></h3>
+          <p>We launch from Marina Cortez on Harbor Island and cruise the bay all afternoon. We'll dock near Coronado / the marina to break for lunch, then back out for the rest of the day. Bring sunscreen, hats, and a layer for the evening on the water.</p>
+          <div class="addr">📍 Marina Cortez, Harbor Island · <a href="https://maps.google.com/?q=Marina+Cortez+San+Diego" target="_blank">Map</a></div></div></div>
+
+      <div class="stop eve fu"><div class="when">8:30 PM · Wind Down</div>
+        <div class="card"><h3>Game night at the house</h3>
+          <p>Back to home base to kick back, play games, and hang out. A perfect low-key landing after a full day in the sun.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY 4 ================= -->
+<section class="day" id="d4">
+  <div class="wrap">
+    <div class="day-banner fu">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="b4s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3E6"/><stop offset="1" stop-color="#F4ECD8"/></linearGradient></defs>
+        <rect width="800" height="200" fill="url(#b4s)"/>
+        <circle cx="120" cy="52" r="30" fill="#F8E6AC" opacity="0.8"/>
+        <g transform="translate(430,40)">
+          <rect x="0" y="44" width="240" height="78" fill="#F3E8D2"/>
+          <rect x="0" y="44" width="240" height="14" fill="#E9DBBE"/>
+          <path d="M40,44 L70,8 L100,44 Z" fill="#B5462F"/>
+          <path d="M0,44 L20,18 L40,44 Z" fill="#B5462F"/>
+          <path d="M150,44 L185,2 L220,44 Z" fill="#B5462F"/>
+          <rect x="183" y="-12" width="3" height="14" fill="#7A6A4F"/><path d="M186,-12 l16,5 l-16,5 z" fill="#E2703A"/>
+          <g fill="#9DB9C0"><rect x="18" y="66" width="16" height="22" rx="2"/><rect x="50" y="66" width="16" height="22" rx="2"/><rect x="170" y="66" width="16" height="22" rx="2"/><rect x="202" y="66" width="16" height="22" rx="2"/></g>
+          <rect x="104" y="74" width="32" height="48" fill="#A96E40"/>
+        </g>
+        <rect y="122" width="800" height="44" fill="#E7D2A6"/>
+        <rect y="160" width="800" height="40" fill="#4E8FA0"/>
+        <g fill="#2E5A46"><rect x="700" y="78" width="6" height="44" rx="3"/><g transform="translate(703,78)"><path d="M0,0 q-26,-4 -38,8 q22,-1 38,4 z"/><path d="M0,0 q26,-4 38,8 q-22,-1 -38,4 z"/><path d="M0,0 q-12,-22 -4,-38 q10,18 14,36 z"/></g></g>
+      </svg>
+    </div>
+    <div class="day-head fu">
+      <span class="day-num">Day 04</span>
+      <div class="day-title">Coronado &amp; the Skyline Finale
+        <div class="day-tag">Beaches, shopping, and a last-night view to remember.</div>
+      </div>
+      <div class="day-date">Friday · June 19</div>
+    </div>
+
+    <div class="feature fu">🎉 <b>Tracy's friend is in town!</b> Today's built for the four of you to roam Coronado together.</div>
+
+    <div class="timeline">
+      <div class="stop fu"><div class="when">11:00 AM · The Island</div>
+        <div class="card"><h3>Coronado day out <span class="stars">★ 4.5</span></h3>
+          <p>Cross the bridge and make a day of it: the wide white-sand hotel beaches, a stroll past the historic Hotel del Coronado, then drinks and shopping along Orange Avenue. Easy, breezy, picture-perfect.</p>
+          <div class="addr">📍 Coronado Island · <a href="https://maps.google.com/?q=Hotel+del+Coronado" target="_blank">Map</a></div></div></div>
+
+      <div class="stop eve fu"><div class="when">7:30 PM · Last-Night Dinner</div>
+        <div class="card"><h3>Coasterra <span class="pill">skyline views</span></h3>
+          <p>The grand finale: upscale Mexican on Harbor Island with a head-on view of the downtown skyline glittering across the water. The ultimate San Diego send-off dinner.</p>
+          <div class="addr">📍 Coasterra, Harbor Island · <a href="https://www.coasterra.com/" target="_blank">coasterra.com</a></div>
+          <div class="alt"><b>Alt with a view:</b> the Lighthouse if you'd rather keep it casual — but Coasterra's the showstopper.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY 5 ================= -->
+<section class="day" id="d5">
+  <div class="wrap">
+    <div class="day-banner fu">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="b5s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C98A"/><stop offset="0.6" stop-color="#F7DCA6"/><stop offset="1" stop-color="#F2ECD6"/></linearGradient><linearGradient id="b5w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA2A6"/><stop offset="1" stop-color="#36707E"/></linearGradient></defs>
+        <rect width="800" height="200" fill="url(#b5s)"/>
+        <circle cx="400" cy="118" r="58" fill="#FCE39B" opacity="0.9"/>
+        <rect y="120" width="800" height="80" fill="url(#b5w)"/>
+        <g fill="#FBE7A8" opacity="0.6"><rect x="384" y="126" width="32" height="6" rx="3"/><rect x="376" y="140" width="48" height="6" rx="3"/><rect x="386" y="156" width="28" height="6" rx="3"/></g>
+        <g transform="translate(150,40)" fill="#23454E" opacity="0.85"><path d="M0,20 L70,8 L62,24 L120,20 L62,30 L70,46 Z"/></g>
+        <g transform="translate(560,116)"><path d="M0,0 L70,0 L62,52 C60,62 50,68 35,68 C20,68 10,62 8,52 Z" fill="#F4EEDF"/><path d="M70,8 q26,2 24,24 q-2,18 -26,16 l2,-12 q12,1 12,-8 q0,-8 -12,-9 z" fill="#E7DBC2"/><path d="M6,30 L64,30 L60,52 C58,60 50,64 35,64 C20,64 12,60 10,52 Z" fill="#C98A5E"/><g stroke="#B5462F" stroke-width="3" stroke-linecap="round" opacity="0.7" fill="none"><path d="M24,-12 q6,-8 0,-16"/><path d="M40,-12 q6,-8 0,-16"/></g></g>
+      </svg>
+    </div>
+    <div class="day-head fu">
+      <span class="day-num">Day 05</span>
+      <div class="day-title">Last Light &amp; Liftoff
+        <div class="day-tag">One more breakfast on the water, then home.</div>
+      </div>
+      <div class="day-date">Saturday · June 20</div>
+    </div>
+
+    <div class="timeline">
+      <div class="stop fu"><div class="when">8:30 AM · Send-off Breakfast</div>
+        <div class="card"><h3>Cody's Cafe, La Jolla</h3>
+          <p>A final breakfast on the water back in La Jolla — ocean breeze, good coffee, an unhurried last morning before the airport run.</p>
+          <div class="addr">📍 Cody's La Jolla, Coast Blvd · <a href="https://maps.google.com/?q=Cody's+La+Jolla" target="_blank">Map</a></div></div></div>
+
+      <div class="stop move fu"><div class="when">11:30 AM · Airport Run</div>
+        <div class="card"><h3>Back to SAN in the Lucy <span class="pill">there by 12:15</span></h3>
+          <p>I'll get you to the terminal with comfortable time for bags and security on a Saturday. Short, easy, no stress.</p></div></div>
+
+      <div class="stop move fu"><div class="when">1:55 PM · Wheels Up</div>
+        <div class="card" style="border-left:4px solid var(--coral)"><h3>Departure ✈️</h3>
+          <p>And that's a wrap — pool mornings, sea lions, a day on the bay, and a skyline send-off. Come back soon; there's a whole second itinerary in here somewhere.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KNOW ================= -->
+<div class="know">
+  <div class="wrap">
+    <h2 class="fu">A Few Things Worth Knowing</h2>
+    <div class="grid">
+      <div class="item fu"><h4>☁️ June Gloom is real</h4><p>Mid-June mornings are often gray and overcast, burning off to sun by midday. Highs around 70–72°F. Don't bail on a beach or boat plan because it's cloudy at 9am.</p></div>
+      <div class="item fu"><h4>🧥 Pack layers</h4><p>Daytime is t-shirt weather; evenings (and the boat) drop into the low 60s with a breeze. A light jacket goes a long way, especially out on the water.</p></div>
+      <div class="item fu"><h4>🧴 Sun + water gear</h4><p>Bring swimsuits, sunscreen, and a hat for boat day. Reef-safe sunscreen if you've got it. We'll have towels and the basics covered at the house.</p></div>
+      <div class="item fu"><h4>🅿️ Beat the parking</h4><p>La Jolla and Coronado lots fill on nice days. We'll time things early or grab a rideshare for the tight spots so we're not circling.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="sig fu">Can't wait to show you around.</p>
+    <p class="small fu">Matt &amp; Tracy · San Diego · June 16–20, 2026 · chauffeured by the Lucy</p>
+  </div>
+</footer>
+
+<script>
+  const fus = document.querySelectorAll('.fu');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  fus.forEach((el,i)=>{ el.style.transitionDelay=(Math.min(i,6)*60)+'ms'; io.observe(el); });
+  document.querySelectorAll('.hero .fu, .intro .fu').forEach((el,i)=>{ setTimeout(()=>el.classList.add('in'), 120 + i*120); });
+
+  const links = [...document.querySelectorAll('.nav-link')];
+  const sections = links.map(l=>document.querySelector(l.getAttribute('href')));
+  const navIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ const id='#'+e.target.id; links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')===id)); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s=>s && navIo.observe(s));
+</script>
+</body>
+</html>
